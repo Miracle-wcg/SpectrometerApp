@@ -1,33 +1,12 @@
-rootProject.name = "SpectrometerApp"
-
 pluginManagement {
     repositories {
-        google {
-            content { 
-              	includeGroupByRegex("com\\.android.*")
-              	includeGroupByRegex("com\\.google.*")
-              	includeGroupByRegex("androidx.*")
-              	includeGroupByRegex("android.*")
-            }
-        }
+        maven("https://maven.aliyun.com/repository/public")
+        maven("https://maven.aliyun.com/repository/google")
+        maven("https://maven.aliyun.com/repository/gradle-plugin")
+        mavenCentral()
         gradlePluginPortal()
-        mavenCentral()
     }
 }
-
-dependencyResolutionManagement {
-    repositories {
-        google {
-            content { 
-              	includeGroupByRegex("com\\.android.*")
-              	includeGroupByRegex("com\\.google.*")
-              	includeGroupByRegex("androidx.*")
-              	includeGroupByRegex("android.*")
-            }
-        }
-        mavenCentral()
-    }
-}
+rootProject.name = "SpectrometerApp"
 include(":sharedUI")
 include(":desktopApp")
-

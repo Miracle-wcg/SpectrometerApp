@@ -1,35 +1,20 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
-    alias(libs.plugins.kotlin.multiplatform)
-    alias(libs.plugins.compose.compiler)
-    alias(libs.plugins.compose.multiplatform)
+    kotlin("multiplatform")
+    id("org.jetbrains.compose")
+    // UI 模块同样需要声明该编译器插件
+    kotlin("plugin.compose")
 }
 
 kotlin {
-    jvm {
-        compilerOptions { jvmTarget = JvmTarget.JVM_17 }
-    }
+    jvm()
 
     sourceSets {
-        commonMain.dependencies {
-            api(libs.compose.runtime)
-            api(libs.compose.ui)
-            api(libs.compose.foundation)
-            api(libs.compose.resources)
-            api(libs.compose.ui.tooling.preview)
-            api(libs.compose.material3)
+        val commonMain by getting {
+            dependencies {
+                implementation(compose.runtime)
+                implementation(compose.foundation)
+                implementation(compose.material)
+            }
         }
-
-        commonTest.dependencies {
-            implementation(kotlin("test"))
-            implementation(libs.compose.ui.test)
-        }
-
-        jvmMain.dependencies {
-            implementation(compose.desktop.currentOs)
-        }
-
     }
-
 }
