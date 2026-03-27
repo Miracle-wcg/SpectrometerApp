@@ -1,0 +1,50 @@
+
+*.iml
+.gradle
+.idea
+.kotlin
+.DS_Store
+build
+*/build
+captures
+.externalNativeBuild
+.cxx
+local.properties
+xcuserdata/
+Pods/
+*.jks
+*.gpg
+*yarn.lock
+
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.properties
+gradlew
+gradlew.bat
+gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iws
+*.ipr
+
+# OS
+Thumbs.db
+
+# Logs
+*.log
+
+# --- IntelliJ IDEA ---
+out/
+gen/
+
+
+# --- Secrets & Local Config ---
+.env
+*.keystore
+
+# --- Compose Multiplatform Specific ---
+# 忽略打包后的原生发行版（exe, msi, deb等）
+/composeApp/build/
+/desktopApp/build/
