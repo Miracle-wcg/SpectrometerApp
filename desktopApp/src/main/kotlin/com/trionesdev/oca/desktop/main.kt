@@ -16,13 +16,13 @@ import com.trionesdev.oca.shared.ui.DashboardScreen
 fun main() = application {
     // 1. 手动注入 Java 组件 (脱离 Spring 容器快速启动)
     val props = SpectrometerProperties().apply {
-        serverIp = "192.168.1.104"
-        tcpPort = 8080
-        udpPort = 8081
-        boardName = "Spectro-X1000"
-        laserFreq = 15798.0
+        serverIp = "10.127.127.1"
+        tcpPort = 5002
+        udpPort = 20000
+        boardName = "MAC_00_02_2C_08_1F_82"
+        laserFreq = 15799.7
         savePath = "./spectra_data"
-        params.resolution = 16
+        params.resolution = 4
         params.numScans = 10
         params.startWave = 3750f
         params.stopWave = 10000f
